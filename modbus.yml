@@ -1,0 +1,452 @@
+modules:
+
+  - name: "start"
+    protocol: 'tcp/ip'
+    metrics:
+
+      - name: "modbus_year"
+        help: "Actual Date. Year (Uint16)"
+        address: 40000
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_month"
+        help: "Actual Date. Month (Uint16)"
+        address: 40001
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_day"
+        help: "Actual Date. Day (Uint16)"
+        address: 40002
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_hour"
+        help: "Actual Date. Hour (Uint16)"
+        address: 40003
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_minute"
+        help: "Actual Date. Minute (Uint16)"
+        address: 40004
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_second"
+        help: "Actual Date. Second (Uint16)"
+        address: 40005
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_op_time"
+        help: "Total hours of operation"
+        address: 40006
+        dataType: uint32
+        metricType: gauge
+        endianness: big
+
+      - name: "modbus_stop_event"
+        help: "Inverter Instantaneous Stop event"
+        address: 40009
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_alarms"
+        help: "Instantaneous alarm"
+        address: 40010
+        dataType: uint32
+        metricType: gauge
+
+      - name: "modbus_code_1"
+        help: "Origin and description of the events"
+        address: 40012
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_code_2"
+        help: "Origin and description of the events"
+        address: 40013
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_code_3"
+        help: "Origin and description of the events"
+        address: 40011
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_inverter_status"
+        help: "Inverter Status"
+        address: 40015
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_waiting_time_to_connect_to_grid"
+        help: "Waiting Time to Connect to Grid [Sec]"
+        address: 40016
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_voltage"
+        help: "Battery. Voltage [V x 10]"
+        address: 40017
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_amps"
+        help: "Battery. Current [A x 100]"
+        address: 40018
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_battery_power"
+        help: "Battery. Power [W]"
+        address: 40019
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_battery_soc"
+        help: "Battery. SOC [%]"
+        address: 40020
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_soh"
+        help: "Battery. SOH [%]"
+        address: 40021
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_charging_voltage"
+        help: "Battery charging voltage [V x 10]"
+        address: 40022
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_discharging_voltage"
+        help: "Battery discharging voltage [V x 10]"
+        address: 40023
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_max_charging_amps"
+        help: "Battery maximum charging current [A x 100]"
+        address: 40024
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_max_discharging_amps"
+        help: "Battery maximum discharging current [A x 100]"
+        address: 40025
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_status"
+        help: "Battery status code"
+        address: 40026
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_temperature"
+        help: "Battery temperature [deg C x 10]"
+        address: 40027
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_battery_bms_alarms"
+        help: "Battery BMS instantaneous alarms"
+        address: 40028
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_discharge_limitation_reason"
+        help: "Battery discharge limitation reason code"
+        address: 40029
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_voltage_internal_sensor"
+        help: "Battery voltage internal sensor [V x 10]"
+        address: 40030
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_pv1_voltage"
+        help: "PV1 voltage [V x 10]"
+        address: 40031
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_pv1_amps"
+        help: "PV1 current [A x 100]"
+        address: 40032
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_pv1_power"
+        help: "PV1 power [W]"
+        address: 40033
+        dataType: uint16
+        metricType: gauge
+        endianness: big
+
+      - name: "modbus_pv2_voltage"
+        help: "PV2 voltage [V x 10]"
+        address: 40034
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_pv2_amps"
+        help: "PV2 current [A x 100]"
+        address: 40035
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_pv2_power"
+        help: "PV2 power [W]"
+        address: 40036
+        dataType: uint16
+        metricType: gauge
+        endianness: big
+
+      - name: "modbus_inverter_active_power"
+        help: "Inverter active power [W]"
+        address: 40037
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_inverter_reactive_power"
+        help: "Inverter reactive power [var]"
+        address: 40038
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_inverter_cos"
+        help: "Inverter cosine phi [x 1000]"
+        address: 40039
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_active_power_reduction_ratio"
+        help: "Active power reduction ratio [%]"
+        address: 40040
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_active_power_reduction_reason"
+        help: "Active power reduction reason code"
+        address: 40041
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_reactive_power_set_point_type"
+        help: "Reactive power set point type code"
+        address: 40042
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_critical_loads_voltage"
+        help: "Critical loads voltage [V x 10]"
+        address: 40043
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_critical_loads_amps"
+        help: "Critical loads current [A x 100]"
+        address: 40044
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_critical_loads_frequency"
+        help: "Critical loads frequency [Hz x 100]"
+        address: 40045
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_critical_loads_active_power"
+        help: "Critical loads active power [W]"
+        address: 40046
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_critical_loads_reactive_power"
+        help: "Critical loads reactive power [var]"
+        address: 40047
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_internal_wattmeter_grid_voltage"
+        help: "Internal wattmeter grid voltage [V x 10]"
+        address: 40048
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_internal_wattmeter_grid_amps"
+        help: "Internal wattmeter grid current [A x 100]"
+        address: 40049
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_internal_wattmeter_grid_frequency"
+        help: "Internal wattmeter grid frequency [Hz x 100]"
+        address: 40050
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_internal_wattmeter_grid_active_power"
+        help: "Internal wattmeter grid active power [W]"
+        address: 40051
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_internal_wattmeter_grid_reactive_power"
+        help: "Internal wattmeter grid reactive power [var]"
+        address: 40052
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_internal_wattmeter_grid_cos"
+        help: "Internal wattmeter cosine phi [x 1000]"
+        address: 40053
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_dc_bus_voltage"
+        help: "DC bus voltage [V x 10]"
+        address: 40054
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_temperature_internal_inverter"
+        help: "Internal inverter temperature [deg C x 10]"
+        address: 40057
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_positive_isolation_resistance"
+        help: "Positive isolation resistance [kOhm]"
+        address: 40059
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_negative_isolation_resistance"
+        help: "Negative isolation resistance [kOhm]"
+        address: 40060
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_rms_differential_amps"
+        help: "RMS differential current [mA]"
+        address: 40061
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_digital_output_1_status"
+        help: "Digital output 1 status"
+        address: 40062
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_digital_output_2_status"
+        help: "Digital output 2 status"
+        address: 40063
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_digital_input_drm0_status"
+        help: "Digital input DRM0 status"
+        address: 40064
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_digital_input_2_status"
+        help: "Digital input 2 status"
+        address: 40065
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_digital_input_3_status"
+        help: "Digital input 3 status"
+        address: 40066
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_bms_flags"
+        help: "Battery BMS flags bitfield"
+        address: 40068
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_external_wattmeter_grid_voltage"
+        help: "External wattmeter grid voltage [V x 10]"
+        address: 40069
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_external_wattmeter_grid_frequency"
+        help: "External wattmeter grid frequency [Hz x 100]"
+        address: 40070
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_external_wattmeter_grid_active_power"
+        help: "External wattmeter grid active power [W]"
+        address: 40071
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_external_wattmeter_grid_reactive_power"
+        help: "External wattmeter grid reactive power [var]"
+        address: 40072
+        dataType: int16
+        metricType: gauge
+
+      - name: "modbus_battery_bms_warnings"
+        help: "Battery BMS warnings bitfield"
+        address: 40073
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_bms_errors"
+        help: "Battery BMS errors bitfield"
+        address: 40074
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_bms_faults"
+        help: "Battery BMS faults bitfield"
+        address: 40075
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_bms_protections"
+        help: "Battery BMS protections bitfield"
+        address: 40076
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_battery_charge_limitation_reason"
+        help: "Battery charge limitation reason code"
+        address: 40077
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_total_loads_active_power"
+        help: "Total loads active power [W]"
+        address: 40078
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_external_pv_power"
+        help: "External photovoltaic power [W]"
+        address: 40079
+        dataType: uint16
+        metricType: gauge
+
+      - name: "modbus_ev_charge_active_power"
+        help: "EV charge active power [W]"
+        address: 40080
+        dataType: int16
+        metricType: gauge
