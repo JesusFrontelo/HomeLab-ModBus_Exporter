@@ -1,6 +1,40 @@
-# HomeLab Modbus Exporter <img src="docs/logos/modbus.svg" alt="Modbus" width="80" align="right">
+# HomeLab Modbus Exporter <img src="docs/logos/png/Modbus.svg" alt="Modbus" width="180" align="right">
 
 Prometheus exporter para dispositivos Modbus TCP. Este repositorio contiene la configuración del exporter usada con el inversor Ingeteam.
+
+
+## Arquitectura y relaciones
+
+```mermaid
+flowchart LR
+  subgraph Sources[Fuentes de datos]
+    INV[Inversor Ingeteam]
+    HOST[Host Linux]
+  end
+  subgraph Collection[Recolección]
+    MODBUS[modbus_exporter :9602]
+    NODE[node_exporter :9100]
+  end
+  subgraph Monitoring[Observabilidad]
+    PROM[Prometheus]
+    GRAF[Grafana]
+    ALERT[Alertmanager]
+  end
+  subgraph Notifications[Notificaciones]
+    POSTFIX[Postfix relay :25]
+    GMAIL[Gmail SMTP TLS :587]
+  end
+  INV -->|Modbus TCP 502| MODBUS
+  HOST -->|Métricas del host| NODE
+  MODBUS -->|/modbus| PROM
+  NODE -->|/metrics| PROM
+  PROM -->|PromQL| GRAF
+  PROM -->|Alertas firing/resolved| ALERT
+  ALERT -->|SMTP localhost:25| POSTFIX
+  POSTFIX -->|SMTP TLS 587| GMAIL
+```
+
+![Diagrama de arquitectura y relaciones del HomeLab](docs/architecture.svg)
 
 ## Contenido
 
@@ -62,6 +96,3 @@ Los registros están derivados del bloque de 81 registros leído previamente por
 - Evitar Node-RED y modbus_exporter consultando simultáneamente el mismo puerto si el inversor limita conexiones.
 - Prometheus consulta el exporter local y no el inversor directamente.
 
-## Arquitectura y relaciones
-
-![Diagrama de arquitectura y relaciones del HomeLab](docs/architecture.svg)
