@@ -39,6 +39,7 @@ flowchart LR
 ## Contenido
 
 - `modbus.yml`: módulo con registros, tipos y nombres de métricas.
+- `modbus_exporter`: binario Linux ARM64/AArch64, versión 0.4.1, incluido para conservar esta versión del exporter.
 - `systemd/modbus_exporter.service`: unidad systemd.
 
 ## Configuración
@@ -60,6 +61,18 @@ La configuración activa debe instalarse en:
 
 ```text
 /opt/modbus_exporter/modbus.yml
+```
+
+## Binario e instalación
+
+El repositorio conserva el binario 0.4.1 para no depender de que futuras versiones o descargas del proyecto sigan disponibles. Está compilado para Linux ARM64/AArch64; no es compatible con sistemas x86_64.
+
+Desde la raíz del repositorio, instala el binario y la configuración:
+
+```bash
+sudo install -d -o root -g root -m 0755 /opt/modbus_exporter
+sudo install -o root -g root -m 0755 modbus_exporter /opt/modbus_exporter/modbus_exporter
+sudo install -o root -g root -m 0644 modbus.yml /opt/modbus_exporter/modbus.yml
 ```
 
 ## Servicio
